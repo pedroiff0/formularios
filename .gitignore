@@ -7,3 +7,9 @@
 *.lot
 *.fls
 .DS_Store
+
+# animações Manim
+.venv/
+animacoes/**/media/
+animacoes/**/__pycache__/
+animacoes/**/mha_amortecido.mp4

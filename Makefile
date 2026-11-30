@@ -181,3 +181,22 @@ distclean: clean
 .PHONY: help
 help:
 	@sed -n '1,220p' Makefile
+
+# --- Animações Manim (ver animacoes/README.md) ---
+Q ?= l
+MANIM ?= .venv/bin/manim
+MHA_SCENES = Modelo Deducao Visualizacao Regimes
+
+.PHONY: anim-setup anim-mha
+anim-setup:
+	uv venv .venv && uv pip install --python .venv/bin/python -r animacoes/requirements.txt
+
+QDIR_l = 480p15
+QDIR_m = 720p30
+QDIR_h = 1080p60
+QDIR_k = 2160p60
+
+anim-mha:
+	cd animacoes/fisicaii && ../../$(MANIM) -q$(Q) mha_amortecido.py $(MHA_SCENES)
+	cd animacoes/fisicaii && for s in $(MHA_SCENES); do echo "file 'media/videos/mha_amortecido/$(QDIR_$(Q))/$$s.mp4'"; done > concat.txt \
+	  && ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -c copy mha_amortecido.mp4 && rm concat.txt
