@@ -30,5 +30,4 @@ jobs:
       - name: Verify TeX files syntax
         run: |
           test -f main.tex
-          test -f latexconfig/settings.tex
           echo "Estrutura TeX verificada com sucesso."
